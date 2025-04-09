@@ -1,8 +1,6 @@
 package com.mongodb.frauddetector.service;
 
-import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoCollection;
-import com.mongodb.client.MongoDatabase;
 import com.mongodb.frauddetector.model.Customer;
 import com.mongodb.frauddetector.model.Transaction;
 import com.mongodb.frauddetector.repository.CustomerRepository;
@@ -19,17 +17,16 @@ import java.util.List;
 @Service
 public class TransactionSeeder {
     private static final Logger logger = LoggerFactory.getLogger(TransactionSeeder.class);
-    private final MongoCollection<Document> transactionCollection;
     private final CustomerRepository customerRepository;
     private final EmbeddingGenerator embeddingGenerator;
     private final TransactionRepository transactionRepository;
     private final TransactionChangeStreamListener transactionChangeStreamListener;
+    private final MongoCollection<Document> transactionsCollection;
 
-    public TransactionSeeder(MongoClient mongoClient, CustomerRepository customerRepository,
+    public TransactionSeeder(CustomerRepository customerRepository,
                              EmbeddingGenerator embeddingGenerator, TransactionRepository transactionRepository,
-                             TransactionChangeStreamListener transactionChangeStreamListener) {
-        MongoDatabase database = mongoClient.getDatabase("fraud");
-        this.transactionCollection = database.getCollection("transactions");
+                             TransactionChangeStreamListener transactionChangeStreamListener, MongoCollection<Document> transactionsCollection) {
+        this.transactionsCollection = transactionsCollection;
         this.transactionRepository = transactionRepository;
         this.customerRepository = customerRepository;
         this.embeddingGenerator = embeddingGenerator;
@@ -38,7 +35,7 @@ public class TransactionSeeder {
 
     @PostConstruct
     public void seedTransactions() {
-        if (transactionCollection.countDocuments() > 0) {
+        if (transactionsCollection.countDocuments() > 0) {
             logger.info("Transactions already seeded.");
             return;
         }

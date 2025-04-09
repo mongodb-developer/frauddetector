@@ -1,8 +1,6 @@
 package com.mongodb.frauddetector.service;
 
-import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoCollection;
-import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Aggregates;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Updates;
@@ -28,9 +26,8 @@ public class TransactionVectorSearchService {
     private static final int SEARCH_LIMIT = 5; // Number of similar transactions to retrieve
     private static final int NUM_CANDIDATES = 50; // Number of approximate neighbors to consider
 
-    public TransactionVectorSearchService(MongoClient mongoClient) {
-        MongoDatabase database = mongoClient.getDatabase("fraud");
-        this.transactionCollection = database.getCollection("transactions");
+    public TransactionVectorSearchService(MongoCollection<Document> transactionCollection) {
+        this.transactionCollection = transactionCollection;
     }
 
     public void evaluateTransactionFraud(Document transactionDoc) {
