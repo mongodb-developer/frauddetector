@@ -3,7 +3,7 @@
 A real-time fraud detection demo built with **Spring Boot**, **Apache Kafka**, **MongoDB Atlas**, and **AI-generated embeddings**.  
 It simulates financial transactions, stores them in MongoDB, and uses **Atlas Vector Search** + **Change Streams** to flag anomalies as potential fraud.
 
-This app is the finished code for the tutorial: **“Building a Real-Time AI Fraud Detection System with Spring Kafka and MongoDB.”**
+This app is the finished code for the tutorial: “[Building a Real-Time AI Fraud Detection System with Spring Kafka and MongoDB](https://dev.to/mongodb/building-a-real-time-ai-fraud-detection-system-with-spring-kafka-and-mongodb-2jbn).”
 
 ---
 
