@@ -1,7 +1,7 @@
 # frauddetector
 
 A real-time fraud detection demo built with **Spring Boot**, **Apache Kafka**, **MongoDB Atlas**, and **AI-generated embeddings**.  
-It simulates financial transactions, stores them in MongoDB, and uses **Atlas Vector Search** + **Change Streams** to flag anomalies as potential fraud.
+It simulates financial transactions, stores them in MongoDB, and uses **MongoDB Vector Search** + **Change Streams** to flag anomalies as potential fraud.
 
 This app is the finished code for the tutorial: “[Building a Real-Time AI Fraud Detection System with Spring Kafka and MongoDB](https://dev.to/mongodb/building-a-real-time-ai-fraud-detection-system-with-spring-kafka-and-mongodb-2jbn).”
 
@@ -19,7 +19,7 @@ End-to-end pipeline:
    - publish to Kafka topic `transactions`
 4. **Consume transactions** from Kafka and insert into MongoDB.
 5. **Listen to MongoDB Change Streams** for new transaction inserts.
-6. **Run Atlas Vector Search** to compare the new transaction embedding to the user’s prior transactions.
+6. **Run MongoDB Vector Search** to compare the new transaction embedding to the user’s prior transactions.
 7. **Mark as fraud** when:
    - no similar transactions exist for that user, **or**
    - any similar transaction returned is already marked as fraud.
@@ -38,7 +38,7 @@ End-to-end pipeline:
 - **MongoDB Atlas**
   - Database: `fraud`
   - Collections: `customers`, `transactions`
-  - Atlas Vector Search index on `transactions.embedding`
+  - MongoDB Vector Search index on `transactions.embedding`
 
 ---
 
@@ -63,7 +63,7 @@ In Atlas:
   - `customers`
   - `transactions`
 
-### 2) Create the Atlas Vector Search index
+### 2) Create the MongoDB Vector Search index
 
 Create a Vector Search index on the `transactions` collection.
 
