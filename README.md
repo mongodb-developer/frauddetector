@@ -47,6 +47,9 @@ End-to-end pipeline:
 - **Java 21**
 - **Maven 3.9+**
 - **MongoDB Atlas** cluster (M0 is fine)
+   * Register for a free [MongoDB Atlas account](https://www.mongodb.com/products/platform/atlas-database): A cloud-based MongoDB account for creating your database and managing data.
+   * Or [create an Atlas Ephemeral Cluster](https://www.mongodb.com/docs/atlas/tutorial/create-ephemeral-cluster/), a temporary Atlas Free cluster that you can claim within 7 days to convert into a standard Free cluster.
+
 - **Kafka 3.5+** (local install or Docker)
 - **OpenAI API key** (for embeddings via Spring AI)
 
